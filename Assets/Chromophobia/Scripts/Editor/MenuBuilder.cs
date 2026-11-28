@@ -88,7 +88,8 @@ namespace Chromophobia.EditorTools
         {
             var order = new List<string>
             {
-                ScenePath, Level1Builder.ScenePath, Level2Builder.ScenePath, EndBuilder.ScenePath
+                ScenePath, Level1Builder.ScenePath, ParkBuilder.ScenePath, StationBuilder.ScenePath,
+                ApartmentBuilder.ScenePath, EndBuilder.ScenePath
             };
             var scenes = order.Where(p => AssetDatabase.LoadAssetAtPath<SceneAsset>(p) != null)
                 .Select(p => new EditorBuildSettingsScene(p, true)).ToList();

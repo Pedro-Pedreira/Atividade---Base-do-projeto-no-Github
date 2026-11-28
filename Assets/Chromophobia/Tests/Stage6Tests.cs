@@ -40,10 +40,10 @@ namespace Chromophobia.Tests
         }
 
         [UnityTest]
-        public IEnumerator Level2_WalkingColorsWorld_ThenEnd()
+        public IEnumerator Apartment_WalkingColorsWorld_ThenEnd()
         {
             GameProgress.NewGame();
-            SceneManager.LoadScene(GameFlow.Level2);
+            SceneManager.LoadScene(GameFlow.Level4);
             yield return null;
             var finale = Object.FindFirstObjectByType<FinalColorizer>();
             var player = GameObject.FindGameObjectWithTag("Player").GetComponent<PlayerController>();
@@ -57,7 +57,7 @@ namespace Chromophobia.Tests
         }
 
         [UnityTest]
-        public IEnumerator Level1_ExitGoesToLevel2()
+        public IEnumerator Level1_ExitGoesToPark()
         {
             SceneManager.LoadScene(GameFlow.Level1);
             yield return null;

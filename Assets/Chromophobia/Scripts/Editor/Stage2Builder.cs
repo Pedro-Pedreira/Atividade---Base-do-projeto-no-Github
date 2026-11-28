@@ -76,11 +76,12 @@ namespace Chromophobia.EditorTools
         }
 
         /// <summary>Buraco vertical em x com uma ponte escondida no meio (revelada pela luz amarela).</summary>
-        public static HiddenPath PitWithBridge(Transform parent, float x, Vector2 size, float bridgeY = 0f, float bridgeHeight = 1.5f)
+        public static HiddenPath PitWithBridge(Transform parent, float x, Vector2 size, float bridgeY = 0f, float bridgeHeight = 1.5f,
+            Color? color = null, string name = "Pit")
         {
-            var root = new GameObject("Pit").transform;
+            var root = new GameObject(name).transform;
             root.SetParent(parent, false);
-            Color pit = new Color(0.03f, 0.03f, 0.04f);
+            Color pit = color ?? new Color(0.03f, 0.03f, 0.04f);
             float top = size.y / 2f, half = bridgeHeight / 2f;
             float hTop = top - (bridgeY + half), hBottom = (bridgeY - half) + top;
 

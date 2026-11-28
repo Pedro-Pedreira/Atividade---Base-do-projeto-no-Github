@@ -17,12 +17,19 @@ Emitê, um ilustrador deprimido, vê a cidade cinza e acha que todos são monstr
 | Cor da lanterna (Branca / Amarela / Azul) | 1 · 2 · 3 ou roda do mouse |
 | Pausa · debug | Esc · F1 |
 
-## Roteiro da demo (~5 min)
+## Roteiro da demo (~8 min)
 1. **Fase 1 — Rua:** desviar o olhar dos Doutores (ou abaixar a cabeça) → segurar o clique direito num Doutor revela a pessoa real.
-2. Pegar a **Lanterna Amarela** → pintar a floricultura → revelar a ponte escondida.
-3. Pegar a **Lanterna Azul** → pintar a banca → deixar o Doutor lento.
-4. **Porta verde:** o projetor dá o amarelo; ilumine a gema com o azul → verde.
-5. **Fase 2 — Apartamento:** andar até as pessoas; o mundo inteiro se colore → tela final.
+   Pegar a **Lanterna Amarela** → pintar a floricultura → revelar a ponte escondida.
+   Pegar a **Lanterna Azul** → pintar a banca → deixar o Doutor lento.
+   **Porta verde:** o projetor dá o amarelo; ilumine a gema com o azul → verde.
+2. **Fase 2 — Parque:** canteiro amarelo; portão verde do jardim invertido (projetor **azul** + sua luz **amarela**);
+   lago escuro com ponte escondida; vitórias-régias e carrossel azuis.
+3. **Fase 3 — Estação:** saguão cheio de Doutores (abaixe a cabeça), corredor estreito com um Doutor vindo;
+   passarela escondida sobre os trilhos (amarelo); cartazes azuis; porta verde com o projetor do outro lado dos trilhos; o último trem.
+4. **Fase 4 — Apartamento:** andar até as pessoas; o mundo inteiro se colore → tela final.
+
+São 6 Fragmentos de Memória: 3 na Rua e 1 em cada outra fase.
+Dá para abrir o Parque ou a Estação direto no Editor: as lanternas Amarela e Azul são liberadas automaticamente.
 
 ## Trocar arte e música
 - Personagens: `Assets/Chromophobia/Settings/CharacterArt.asset` (arraste os sprites e rode Construir Tudo).

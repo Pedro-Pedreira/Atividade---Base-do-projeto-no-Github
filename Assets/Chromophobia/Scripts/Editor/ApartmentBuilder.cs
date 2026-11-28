@@ -9,16 +9,16 @@ using UnityEngine.Tilemaps;
 namespace Chromophobia.EditorTools
 {
     /// <summary>
-    /// Tools/Chromophobia/Fases/Fase 2 - Apartamento
+    /// Tools/Chromophobia/Fases/Fase 4 - Apartamento
     /// Apartamento do Emitê (corredor → sala). Sem inimigos. O cenário se colore por completo conforme
     /// ele caminha até as pessoas que o esperam; ao chegar, elas falam e o jogo vai para a tela final.
     /// </summary>
-    public static class Level2Builder
+    public static class ApartmentBuilder
     {
-        public const string ScenePath = EditorUtils.Scenes + "/" + GameFlow.Level2 + ".unity";
+        public const string ScenePath = EditorUtils.Scenes + "/" + GameFlow.Level4 + ".unity";
         private static readonly Rect Area = Rect.MinMaxRect(-1f, -5f, 31f, 5f);
 
-        [MenuItem("Tools/Chromophobia/Fases/Fase 2 - Apartamento")]
+        [MenuItem("Tools/Chromophobia/Fases/Fase 4 - Apartamento")]
         public static void FromMenu()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -29,7 +29,7 @@ namespace Chromophobia.EditorTools
         public static void Build()
         {
             var (scene, _) = Kit.BaseScene(new Vector2(1.5f, 0f), 0.12f, new Color(0.6f, 0.65f, 0.8f),
-                "Fase 2 — Em casa\n<size=30>Tem alguém esperando por você.</size>", 1);
+                "Fase 4 — Em casa\n<size=30>Tem alguém esperando por você.</size>", 1);
             Kit.ColorMask(new Rect(Area.xMin - 1f, Area.yMin - 1f, Area.width + 2f, Area.height + 2f));
             Kit.CameraBounds(Rect.MinMaxRect(-3f, -7f, 33f, 7f));
 
@@ -63,7 +63,7 @@ namespace Chromophobia.EditorTools
             Kit.Prop(props, "Easel", new Vector2(29.5f, -3.4f), new Vector2(1f, 1.4f), new Color(0.95f, 0.95f, 0.9f), solid: true);
             Kit.Prop(props, "Window", new Vector2(20f, 4.3f), new Vector2(3f, 0.4f), new Color(0.7f, 0.85f, 1f), order: 3);
 
-            ItemBuilder.Fragment(new GameObject("Items").transform, "F4", "Um bilhete",
+            ItemBuilder.Fragment(new GameObject("Items").transform, "F6", "Um bilhete",
                 "\"Te esperamos no domingo. Traga seus lápis.\"", new Vector2(14f, -1.4f));
 
             // Pessoas reais esperando (já na forma real) com balões.
@@ -91,8 +91,11 @@ namespace Chromophobia.EditorTools
 
             EnemyBuilder.CheckpointLamp(new GameObject("Gameplay").transform, "Checkpoint_Door", new Vector2(1.5f, 0f), true);
 
+            var start = new GameObject("LevelStart").AddComponent<LevelStart>();
+            start.Configure(PaintColor.Green, PaintColor.Yellow);
+
             Kit.Save(scene, ScenePath);
-            Debug.Log("[Chromophobia] Fase 2 criada em " + ScenePath);
+            Debug.Log("[Chromophobia] Fase 4 criada em " + ScenePath);
         }
     }
 }

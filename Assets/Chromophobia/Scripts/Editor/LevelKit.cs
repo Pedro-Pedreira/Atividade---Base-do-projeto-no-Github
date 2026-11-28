@@ -109,6 +109,45 @@ namespace Chromophobia.EditorTools
             return e;
         }
 
+        /// <summary>
+        /// Faixa horizontal intransponível (trilhos, rio) de x0 a x1 entre y0 e y1, com uma passarela
+        /// escondida (revelada pela luz amarela) entre bridgeX0 e bridgeX1.
+        /// </summary>
+        public static Chromophobia.Paint.HiddenPath TrackWithBridge(Transform parent, string name, float x0, float x1,
+            float y0, float y1, float bridgeX0, float bridgeX1, Color color)
+        {
+            var root = new GameObject(name).transform;
+            root.SetParent(parent, false);
+            float h = y1 - y0, cy = (y0 + y1) / 2f;
+            GameObject left = Kit.Block(root, "Track_Left", new Vector2((x0 + bridgeX0) / 2f, cy), new Vector2(bridgeX0 - x0, h), color, -9, null, Kit.WorldMaterial);
+            GameObject right = Kit.Block(root, "Track_Right", new Vector2((bridgeX1 + x1) / 2f, cy), new Vector2(x1 - bridgeX1, h), color, -9, null, Kit.WorldMaterial);
+            GameObject mid = Kit.Block(root, "Track_Bridge", new Vector2((bridgeX0 + bridgeX1) / 2f, cy), new Vector2(bridgeX1 - bridgeX0, h), color, -9, null, Kit.WorldMaterial);
+            foreach (GameObject g in new[] { left, right, mid }) g.AddComponent<BoxCollider2D>();
+
+            // Trilhos desenhados por cima (só visual).
+            for (int i = 0; i < 2; i++)
+                Kit.Block(root, $"Rail_{i}", new Vector2((x0 + x1) / 2f, y0 + h * (0.3f + 0.4f * i)), new Vector2(x1 - x0, 0.12f),
+                    new Color(0.55f, 0.55f, 0.6f), -8, null, Kit.WorldMaterial);
+
+            var bridge = new GameObject("HiddenWalkway");
+            bridge.transform.SetParent(root, false);
+            bridge.transform.position = mid.transform.position;
+            float w = bridgeX1 - bridgeX0;
+            var planks = new SpriteRenderer[4];
+            for (int i = 0; i < 4; i++)
+                planks[i] = Kit.Block(bridge.transform, $"Plank_{i}", new Vector2((bridgeX0 + bridgeX1) / 2f, y0 + (i + 0.5f) * h / 4f),
+                    new Vector2(w, h / 4f * 0.85f), new Color(0.75f, 0.55f, 0.3f), -7, null, Kit.WorldMaterial).GetComponent<SpriteRenderer>();
+            var hidden = bridge.AddComponent<Chromophobia.Paint.HiddenPath>();
+            hidden.Configure(new Vector2(w, h), planks, new[] { mid.GetComponent<Collider2D>() }, new Collider2D[0]);
+            return hidden;
+        }
+
+        /// <summary>Fileira sólida de arbustos (parede verde que bloqueia luz).</summary>
+        public static GameObject Hedge(Transform parent, string name, Rect r)
+        {
+            return Kit.Wall(parent, name, r.center, r.size, new Color(0.22f, 0.48f, 0.25f), Kit.WorldMaterial);
+        }
+
         /// <summary>Paredes invisíveis nas bordas da fase.</summary>
         public static void Bounds(Transform parent, Rect r)
         {
